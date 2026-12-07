@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Generic title on purpose: the couple's names must stay hidden until the scratch reveal. -->
+  <title>You're Invited — A Celebration of Love</title>
+  <meta name="description" content="We have some big news — and it's something worth celebrating." />
+  <meta name="theme-color" content="#FBF6EC" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath fill='%238E2238' d='M50 90 C20 68 2 50 2 28 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 50 80 68 50 90 Z'/%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/GreatVibes-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/scroll.css" />
+</head>
+<body>
+
+  <!-- Progress rail: four chapters -->
+  <nav class="rail" aria-label="Invitation progress">
+    <ol>
+      <li><a href="#s1" data-rail="s1" aria-label="The announcement"><span>1</span></a></li>
+      <li><a href="#s2" data-rail="s2" aria-label="Scratch to reveal"><span>2</span></a></li>
+      <li><a href="#s3" data-rail="s3" aria-label="The wedding" class="is-off"><span>3</span></a></li>
+      <li><a href="#s4" data-rail="s4" aria-label="The reception" class="is-off"><span>4</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- =========================================================
+         SCREEN 1 — THE BIG ANNOUNCEMENT (sticky, scroll-driven)
+         ========================================================= -->
+    <section id="s1" class="s1" aria-labelledby="s1-title">
+      <div class="s1-track">
+        <div class="s1-stage">
+          <img class="corner corner--tl" src="assets/images/floral-corner.svg" alt="" aria-hidden="true" />
+          <img class="corner corner--br" src="assets/images/floral-corner.svg" alt="" aria-hidden="true" />
+
+          <h1 id="s1-title" class="sr-only">We have some big news</h1>
+
+          <div class="parents">
+            <figure class="parent parent--1" data-step="1">
+              <span class="avatar" aria-hidden="true"><img src="assets/images/avatars/parent-1.jpg" alt="" width="256" height="256" /></span>
+              <blockquote class="bubble bubble--left">“WE HAVE SOME BIG NEWS!”</blockquote>
+            </figure>
+
+            <figure class="parent parent--2" data-step="2">
+              <blockquote class="bubble bubble--right">“And it’s something worth celebrating!”</blockquote>
+              <span class="avatar" aria-hidden="true"><img src="assets/images/avatars/parent-2.jpg" alt="" width="256" height="256" /></span>
+            </figure>
+
+            <p class="together" data-step="3">
+              <span class="together-label">Together</span>
+              “Two hearts, two families…<br /><em>one beautiful beginning!</em>”
+            </p>
+          </div>
+
+          <!-- Envelope -->
+          <div class="envelope" aria-hidden="true">
+            <div class="env-back"></div>
+            <div class="env-letter">
+              <span class="letter-kicker">You are warmly invited</span>
+              <span class="letter-heart">♥</span>
+              <span class="letter-line">to a celebration of love</span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <span class="seal">♥</span>
+          </div>
+
+          <div class="s1-cta">
+            <button class="btn btn--gold" id="cta-surprise" type="button">What’s the surprise?</button>
+            <p class="scroll-hint" aria-hidden="true"><span>or scroll to open</span><i></i></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2 — SCRATCH TO REVEAL
+         ========================================================= -->
+    <section id="s2" class="s2 screen" aria-labelledby="s2-title">
+      <div class="screen-inner">
+        <h2 id="s2-title" class="kicker-title reveal">A little love story is about to be revealed…</h2>
+
+        <div class="scratch reveal" id="scratch">
+          <div class="heart">
+            <!-- Hidden content: aria-hidden until revealed so screen readers don't announce it early -->
+            <div class="scratch-content" id="scratch-content" aria-hidden="true">
+              <p class="names"><span class="nm">Priya</span> <span class="amp">♥</span> <span class="nm">Naveen</span></p>
+            </div>
+            <svg class="heart-line" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M50 90 C20 68 2 50 2 28 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 50 80 68 50 90 Z" />
+              <path class="inner" d="M50 90 C20 68 2 50 2 28 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 50 80 68 50 90 Z" />
+            </svg>
+            <canvas class="scratch-canvas" id="scratch-canvas" aria-label="Heart-shaped scratch card. Scratch here to discover the happy couple." role="img"></canvas>
+          </div>
+          <div class="burst" id="burst" aria-hidden="true"></div>
+        </div>
+        <p class="names-line" id="names-line">Two hearts. One beautiful beginning.<br />Forever starts here.</p>
+
+        <div class="s2-actions">
+          <button class="btn-link" id="scratch-fallback" type="button">Can’t scratch? Tap to reveal</button>
+          <button class="btn btn--gold is-hidden" id="cta-celebrations" type="button">Discover the celebrations</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="scratch-status"></p>
+      </div>
+    </section>
+
+    <!-- Everything below stays hidden until the couple has been revealed -->
+    <div id="after-reveal" hidden>
+
+      <!-- =========================================================
+           SCREEN 3 — THE WEDDING (Event 1 of 2)
+           ========================================================= -->
+      <section id="s3" class="s3 screen" aria-labelledby="s3-title">
+        <div class="screen-inner">
+          <p class="event-tag reveal">The Celebrations <b>|</b> Event 1 of 2</p>
+
+          <div class="church reveal" aria-hidden="true">
+            <svg viewBox="0 0 260 220" class="church-svg">
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#d6b46a"/><stop offset=".5" stop-color="#a87a2c"/><stop offset="1" stop-color="#e3c98a"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M10 210h240" />
+                <!-- nave -->
+                <path d="M60 210V120l70-50 70 50v90" />
+                <path d="M60 120h140" opacity=".5"/>
+                <!-- door -->
+                <path d="M114 210v-34a16 16 0 0 1 32 0v34" />
+                <path d="M130 160v50" opacity=".5"/>
+                <!-- rose window -->
+                <circle cx="130" cy="128" r="14" />
+                <path d="M130 114v28M116 128h28M120 118l20 20M140 118l-20 20" opacity=".6"/>
+                <!-- side windows -->
+                <path d="M80 190v-30a8 8 0 0 1 16 0v30zM164 190v-30a8 8 0 0 1 16 0v30z" />
+                <!-- tower -->
+                <path d="M112 83V46h36v37" />
+                <path d="M108 46l22-26 22 26" />
+                <!-- belfry arch -->
+                <path d="M120 78V62a10 10 0 0 1 20 0v16" opacity=".7"/>
+                <!-- cross -->
+                <path d="M130 20V2M122 9h16" stroke-width="2.4"/>
+              </g>
+              <!-- swinging bell -->
+              <g class="bell">
+                <path d="M123 74c0-8 3-12 7-12s7 4 7 12l2 3h-18z" fill="url(#gold)"/>
+                <circle cx="130" cy="79" r="2" fill="url(#gold)"/>
+              </g>
+              <!-- sprigs -->
+              <g fill="none" stroke="#9fb3a8" stroke-width="1.4" stroke-linecap="round">
+                <path d="M20 210c10-30 24-44 34-50M34 186c-6-2-10-6-12-12M44 172c-6-3-8-8-8-14"/>
+                <path d="M240 210c-10-30-24-44-34-50M226 186c6-2 10-6 12-12M216 172c6-3 8-8 8-14"/>
+              </g>
+              <g fill="#e8d3cf"><circle cx="30" cy="176" r="4"/><circle cx="230" cy="176" r="4"/><circle cx="52" cy="160" r="3"/><circle cx="208" cy="160" r="3"/></g>
+            </svg>
+          </div>
+
+          <h2 id="s3-title" class="event-title reveal">The Holy Matrimony</h2>
+          <p class="event-quote reveal">“With hearts full of gratitude to the Lord, we invite you to witness the beginning of a beautiful lifelong journey.”</p>
+
+          <div class="date-block reveal">
+            <span class="db-day">Thursday</span>
+            <span class="db-date"><b>10</b> December 2026</span>
+            <span class="db-time">10:30 AM</span>
+          </div>
+
+          <div class="venue reveal">
+            <span class="v-label">Venue</span>
+            <p class="v-name">Jewett Memorial Baptist Church</p>
+            <p class="v-addr">Ongole</p>
+          </div>
+
+          <div class="lunch reveal">
+            <span class="v-label">Followed by</span>
+            <p class="lunch-title">Reception &amp; Lunch</p>
+            <p class="v-name v-name--sm">Sri Bachala Balayya Function Hall</p>
+            <p class="v-addr">Near Railway Station, Ongole</p>
+            <a class="mini-link" data-map="lunch" target="_blank" rel="noopener">View hall on map</a>
+          </div>
+
+          <div class="actions reveal">
+            <a class="btn btn--outline" data-map="church" target="_blank" rel="noopener">Open church directions</a>
+            <a class="btn btn--outline" data-cal="wedding">Add wedding to calendar</a>
+            <button class="btn btn--gold" type="button" data-goto="s4">Continue to Event 2</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 4 — THE RECEPTION (Event 2 of 2)
+           ========================================================= -->
+      <section id="s4" class="s4 screen" aria-labelledby="s4-title">
+        <div class="screen-inner">
+          <p class="event-tag event-tag--warm reveal">The Celebrations <b>|</b> Event 2 of 2</p>
+
+          <p class="lead-big reveal">The wedding is just the beginning…</p>
+          <p class="lead-sub reveal">Two special occasions. Two dates.<br />We’d love to have you at both!</p>
+
+          <div class="gift reveal" id="gift">
+            <button class="gift-card" id="ribbon-btn" type="button" aria-expanded="false" aria-controls="reception-details">
+              <span class="gc-face">
+                <span class="gc-kicker">An invitation for you</span>
+                <span class="gc-heart" aria-hidden="true">♥
+                  <span class="gc-float"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></span>
+                </span>
+              </span>
+              <span class="ribbon ribbon--v" aria-hidden="true"><i class="rv-top"></i><i class="rv-bot"></i></span>
+              <span class="ribbon ribbon--h" aria-hidden="true"><i class="rh-l"></i><i class="rh-r"></i></span>
+              <span class="bow" aria-hidden="true">
+                <svg viewBox="0 0 120 80">
+                  <defs><linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2455a"/><stop offset=".5" stop-color="#8e2238"/><stop offset="1" stop-color="#b53a50"/></linearGradient></defs>
+                  <path d="M60 40C40 10 10 8 8 26s28 22 52 14z" fill="url(#rib)"/>
+                  <path d="M60 40C80 10 110 8 112 26S84 48 60 40z" fill="url(#rib)"/>
+                  <path d="M56 42L36 78l12-4 6 6 6-36zM64 42l20 36-12-4-6 6-6-36z" fill="url(#rib)"/>
+                  <ellipse cx="60" cy="40" rx="9" ry="8" fill="#a32b42" stroke="#e0b765" stroke-width="1.5"/>
+                </svg>
+              </span>
+              <span class="sr-only">Untie the ribbon to reveal the celebration</span>
+            </button>
+            <p class="gift-prompt" id="gift-prompt"><span class="tap-dot" aria-hidden="true"></span>Untie the ribbon to reveal the celebration</p>
+          </div>
+
+          <div id="reception-details" class="reception" hidden>
+            <h2 id="s4-title" class="event-title event-title--warm r-in">Wedding Reception</h2>
+
+            <div class="date-block date-block--warm r-in">
+              <span class="db-day">Saturday</span>
+              <span class="db-date"><b>12</b> December 2026</span>
+              <span class="db-time">7:00 PM onwards</span>
+            </div>
+
+            <div class="venue r-in">
+              <span class="v-label">Venue</span>
+              <p class="v-name">King’s Crown Convention</p>
+              <p class="v-addr">Pillar No. 68, Rethi Bowli, Gudimalkapur Road, Attapur, Hyderabad</p>
+            </div>
+
+            <p class="invite-msg r-in">“Join us as we celebrate our forever together!”</p>
+            <p class="invite-msg invite-msg--soft r-in">“Your presence, love and prayers would mean the world to us.”</p>
+
+            <div class="actions r-in">
+              <a class="btn btn--outline btn--warm" data-map="reception" target="_blank" rel="noopener">Get venue directions</a>
+              <a class="btn btn--outline btn--warm" data-cal="reception">Add reception to calendar</a>
+            </div>
+
+            <!-- ---------- Compact summary (part of Screen 4) ---------- -->
+            <div class="summary r-in" aria-labelledby="sum-title">
+              <h3 id="sum-title" class="sum-title">Save both dates</h3>
+              <div class="sum-grid">
+                <article class="sum-card sum-card--church">
+                  <span class="sum-num">Event 1</span>
+                  <h4>The Holy Matrimony</h4>
+                  <p class="sum-date"><b>Thu, 10 Dec</b> 2026</p>
+                  <p class="sum-time">10:30 AM</p>
+                  <p class="sum-venue">Jewett Memorial Baptist Church, Ongole</p>
+                  <a class="btn btn--sm btn--church" data-cal="wedding" aria-label="Add the Holy Matrimony to calendar">Add to calendar</a>
+                </article>
+                <article class="sum-card sum-card--recep">
+                  <span class="sum-num">Event 2</span>
+                  <h4>The Wedding Reception</h4>
+                  <p class="sum-date"><b>Sat, 12 Dec</b> 2026</p>
+                  <p class="sum-time">7:00 PM onwards</p>
+                  <p class="sum-venue">King’s Crown Convention, Attapur, Hyderabad</p>
+                  <a class="btn btn--sm btn--recep" data-cal="reception" aria-label="Add the Wedding Reception to calendar">Add to calendar</a>
+                </article>
+              </div>
+
+              <p class="closing">With love and gratitude,<br /><span class="sig">Priya &amp; Naveen</span></p>
+              <button class="btn btn--gold" id="replay" type="button">↺ Replay the surprise</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/scroll.js"></script>
+</body>
+</html>

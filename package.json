@@ -1,0 +1,10 @@
+{
+  "name": "wedding-invitation",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive scroll-story wedding invitation",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
